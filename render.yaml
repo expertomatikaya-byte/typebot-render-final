@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: typebot-builder
+    env: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://typebot_db_oyl0_user:0FDRikHUQSCUCGExSlpWtup2X0MpCYfI@dpg-d4giqdili9vc73dl1sd0-a.oregon-postgres.render.com/typebot_db_oyl0
+      - key: NEXTAUTH_URL
+        fromService:
+          name: typebot-builder
+          property: url
+      - key: NEXT_PUBLIC_VIEWER_URL
+        value: https://typebot-builder-l6jg.onrender.com
+      - key: ENCRYPTION_SECRET
+        value: chave-aleatoria-32-caracteres-aqui
+      - key: ADMIN_EMAIL
+        value: seu-email@gmail.com
+      - key: NODE_ENV
+        value: production
